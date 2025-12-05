@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টেলিগ্রাম বট হোম</title>
+    <style>
+        /* ৩. সবুজ রঙের থিম */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6ffe6; /* হালকা সবুজ ব্যাকগ্রাউন্ড */
+            color: #333;
+            text-align: center;
+        }
+        .bot-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #4CAF50; /* গাঢ় সবুজ */
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 20px;
+        }
+        /* ৪. হোম পেজের বাটন */
+        .main-options a {
+            display: block;
+            background-color: #66BB6A; /* মাঝারি সবুজ */
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .main-options a:hover {
+            background-color: #4CAF50;
+        }
+        
+        /* ৭. নিচের মেনু বাটন */
+        .footer-menu {
+            display: flex;
+            justify-content: space-around;
+            background-color: #4CAF50;
+            padding: 10px 0;
+            border-top: 1px solid #ddd;
+        }
+        .footer-menu button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            flex-grow: 1;
+            transition: background-color 0.3s;
+        }
+        .footer-menu button:hover {
+            background-color: #388E3C;
+        }
+
+        /* ৯. উত্তোলন অপশনের জন্য ফর্মের অনুকরণ */
+        .payout-section {
+            display: none; /* ডিফল্টভাবে লুকানো থাকবে */
+            padding-top: 20px;
+            text-align: left;
+        }
+        .payout-section h3 {
+            color: #4CAF50;
+        }
+        .payout-section input, .payout-section select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .submit-button {
+            background-color: #FFC107; /* সাবমিটের জন্য হলুদ */
+            color: #333;
+            font-weight: bold;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bot-container">
+        <div class="header">
+            টেলিগ্রাম ইনকাম বট
+        </div>
+        
+        <div class="content">
+            <p>আপনার টেলিগ্রাম আইডি দিয়ে সফলভাবে রেজিস্ট্রেশন সম্পন্ন হয়েছে।</p>
+            <hr>
+            
+            <div id="home-view">
+                <h2>স্বাগতম!</h2>
+                
+                <div class="main-options">
+                    <a href="#ad-view">📺 অ্যাড দেখুন</a>
+                    <a href="#referral-view">🔗 বন্ধুদের রেফারেল করুন</a>
+                </div>
+            </div>
+
+            <div id="ad-view" style="display:none; text-align: left;">
+                <h3>📺 বিজ্ঞাপন লোড হচ্ছে...</h3>
+                <p>বিজ্ঞাপনটি দেখতে পেজটিতে থাকুন। দেখা শেষ হলে আপনার ব্যালেন্স স্বয়ংক্রিয়ভাবে আপডেট হবে (প্রকৃত বটে)।</p>
+                <div style="border: 1px dashed #4CAF50; padding: 15px; text-align: center;">
+                    <h4>[বিজ্ঞাপনটি এখানে লোড হবে]</h4>
+                    <script src='//libtl.com/sdk.js' data-zone='10195755' data-sdk='show_10195755'></script>
+                </div>
+            </div>
+            
+            <div id="referral-view" style="display:none; text-align: left;">
+                <h3>👥 আপনার রেফারেল</h3>
+                <p>মোট রেফারেল: <strong style="color:#4CAF50;">০ জন</strong></p>
+                <p>প্রতি রেফারের জন্য: <strong style="color:#4CAF50;">৳20</strong></p>
+                
+                <h4>🔗 আপনার রেফারেল লিঙ্ক:</h4>
+                <input type="text" value="bot link + ref=1" readonly style="width: 90%;">
+                <p style="font-size: 12px; color: #777;">এই লিঙ্কটি শেয়ার করে ইনকাম করুন।</p>
+            </div>
+            
+            <div id="payout-view" class="payout-section">
+                <h3>💰 উত্তোলন করুন</h3>
+                <p>আপনার বর্তমান ব্যালেন্স: <strong style="color:red;">৳50.00</strong></p>
+                <p style="font-weight: bold;">(সর্বনিম্ন উত্তোলন: ৳200.00)</p>
+                
+                <p>১. কোন মাধ্যমে টাকা উঠাতে চান?</p>
+                <select id="payout-method">
+                    <option value="bKash">বিকাশ</option>
+                    <option value="Nagad">নগদ</option>
+                </select>
+                
+                <p>২. আপনার বিকাশ/নগদ নাম্বার লিখুন</p>
+                <input type="number" placeholder="মোবাইল নাম্বার">
+                
+                <p style="margin-top: 20px;">৩. উত্তোলন সাবমিট করুন</p>
+                <button class="submit-button">সাবমিট পে আউট</button>
+            </div>
+
+        </div>
+        
+        <div class="footer-menu">
+            <button onclick="showSection('home-view')">🏠 হোম</button>
+            <button onclick="showSection('referral-view')">👤 আপনার রেফারেল</button>
+            <button onclick="showSection('payout-view')">💰 উত্তোলন করুন</button>
+        </div>
+    </div>
+
+    <script>
+        // জাভাস্ক্রিপ্ট শুধুমাত্র দৃশ্য পরিবর্তন করার জন্য ব্যবহৃত হয়েছে (কোনো লজিক নেই)
+        function showSection(id) {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('ad-view').style.display = 'none';
+            document.getElementById('referral-view').style.display = 'none';
+            document.getElementById('payout-view').style.display = 'none';
+
+            if (id === 'ad-view' || id === 'referral-view' || id === 'payout-view') {
+                document.getElementById(id).style.display = 'block';
+            } else {
+                 document.getElementById('home-view').style.display = 'block';
+            }
+        }
+        
+        // ডিফল্টভাবে হোম ভিউ দেখাবে
+        showSection('home-view'); 
+    </script>
+</body>
+</html>
